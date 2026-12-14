@@ -5,3 +5,6 @@ playwright-report/
 
 # Real binary content and generated indexes are deployed independently through FTP.
 /NewUI/masks
+
+# Keep Codex documentation and local instructions outside deployment.
+*.[mM][dD]
