@@ -1,3 +1,22 @@
+# BZN: deny Git files and directories at every depth.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.git(/|$) - [F,L,NC]
+</IfModule>
+<FilesMatch "(?i)^\.git$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+# BZN: protect repository metadata and development-only material.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:\.git(?:/|$)|\.gitignore$|[^/]+\.md$|\[SPRINTS\](?:/|$)|NewUI/tools(?:/|$)|tests(?:/|$)) - [F,L,NC]
+</IfModule>
+
 Options -Indexes
 
 <IfModule mod_headers.c>
